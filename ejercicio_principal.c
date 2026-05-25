@@ -10,14 +10,12 @@ El programa utiliza funciones para validar la entrada del usuario y gestionar la
 #include "funciones.h"
 
 int main() {
-
     Superheroe heroes[MAX_HEROES]; // Arreglo de estructuras para almacenar los superhéroes registrados
     int totalHeroes = 0; // Variable para llevar el conteo de superhéroes registrados
     int opcion; // Variable para almacenar la opción seleccionada en el menú
 
     do {
         printf("\nMENU PRINCIPAL: \n 1. Registrar superheroe\n 2. Mostrar superheroes\n3. Buscar superheroe\n 4. Actualizar estado\n 5. Eliminar superheroe\n 6. Salir\n Seleccione una opcion: "); // Menú principal del programa
-
         ValidarEntero(&opcion); // Llamada a la función para validar que la opción ingresada sea un número entero válido
 
         while(opcion < 1 || opcion > 6) { // BUCLE para validar que la opción esté dentro del rango permitido del menú

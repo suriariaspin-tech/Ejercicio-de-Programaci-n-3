@@ -81,3 +81,73 @@ int IDExiste(Superheroe heroes[], int total, int id) {
     }
     return 0; // Retorna 0 si el ID no existe
 }
+
+// Función para registrar superhéroes
+void RegistrarSuperheroe(Superheroe heroes[], int *total) {
+    // Verifica que no se exceda el límite máximo permitido
+    if(*total >= MAX_HEROES) {
+        printf("No se pueden registrar mas superheroes.\n");
+        return;
+    }
+
+    printf("\nREGISTRO DE SUPERHEROE: \n");
+
+    // Solicita el ID del superhéroe
+    printf("Ingrese el ID del superheroe: ");
+    ValidarEntero(&heroes[*total].id); // Llamada a la función para validar que el ID sea un número entero positivo
+
+    while(IDExiste(heroes, *total, heroes[*total].id)) { // BUCLE para validar que el ID no exista previamente
+        printf("El ID ya existe. Ingrese otro ID: ");
+        ValidarEntero(&heroes[*total].id);
+    }
+
+    // Solicita el nombre del superhéroe
+    printf("Ingrese el nombre del superheroe: ");
+    ValidarTexto(heroes[*total].nombre, 80); // Llamada a la función para validar texto
+
+    // Solicita el peso
+    printf("Ingrese el peso del superheroe (kg): ");
+    ValidarFloat(&heroes[*total].peso); // Llamada a la función para validar números flotantes positivos
+
+    // Solicita la altura
+    printf("Ingrese la altura del superheroe (m): ");
+    ValidarFloat(&heroes[*total].altura); // Llamada a la función para validar números flotantes positivos
+
+    // Solicita la ciudad de origen
+    printf("Ingrese la ciudad de origen: ");
+    ValidarTexto(heroes[*total].ficha.ciudadOrigen, 50); // Llamada a la función para validar texto
+
+    // Solicita los poderes
+    printf("Ingrese los poderes del superheroe: ");
+    ValidarTexto(heroes[*total].ficha.poderes, 100); // Llamada a la función para validar texto
+
+    // Solicita las debilidades
+    printf("Ingrese las debilidades del superheroe: ");
+    ValidarTexto(heroes[*total].ficha.debilidades, 100); // Llamada a la función para validar texto
+
+    // Solicita el archienemigo
+    printf("Ingrese el archienemigo: ");
+    ValidarTexto(heroes[*total].ficha.archienemigo, 80); // Llamada a la función para validar texto
+
+    // Solicita la saga
+    printf("Ingrese la saga (Marvel / DC Comic / Otro): ");
+    ValidarTexto(heroes[*total].saga, 20); // Llamada a la función para validar texto
+
+    while(strcmp(heroes[*total].saga, "Marvel") != 0 && strcmp(heroes[*total].saga, "DC Comic") != 0 && strcmp(heroes[*total].saga, "Otro") != 0) { // BUCLE para validar que la saga sea una de las opciones permitidas
+        printf("Saga invalida. Ingrese Marvel, DC Comic u Otro: ");
+        ValidarTexto(heroes[*total].saga, 20); // Llamada a la función para validar texto
+    }
+
+    // Solicita el estado del superhéroe
+    printf("Ingrese el estado del superheroe (SI / NO): ");
+    ValidarTexto(heroes[*total].estado, 5); // Llamada a la función para validar texto
+
+    while(strcmp(heroes[*total].estado, "SI") != 0 && strcmp(heroes[*total].estado, "NO") != 0) { // BUCLE para validar que el estado sea SI o NO
+        printf("Estado invalido. Ingrese SI o NO: ");
+        ValidarTexto(heroes[*total].estado, 5); // Llamada a la función para validar texto
+    }
+
+    (*total)++; // Incrementa el contador de superhéroes registrados
+
+    printf("Superheroe registrado correctamente.\n");
+}

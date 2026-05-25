@@ -226,3 +226,39 @@ void BuscarSuperheroe(Superheroe heroes[], int total) {
         printf("Estado vigente: %s\n", heroes[posicion].estado);
     }
 }
+
+// Función para actualizar el estado de un superhéroe
+void ActualizarEstado(Superheroe heroes[], int total) {
+    int idBuscado; // Variable para almacenar el ID del superhéroe
+    int posicion; // Variable para almacenar la posición encontrada
+
+    if(total == 0) { // Verifica si existen superhéroes registrados
+        printf("No existen superheroes registrados.\n");
+        return;
+    }
+
+    printf("\nACTUALIZAR ESTADO:\n");
+
+    // Solicita el ID del superhéroe
+    printf("Ingrese el ID del superheroe: ");
+    ValidarEntero(&idBuscado);
+
+    // Llamada a la función para buscar el ID ingresado
+    posicion = BuscarPorID(heroes, total, idBuscado);
+
+    if(posicion == -1) { // Verifica si el superhéroe existe
+        printf("Superheroe no encontrado.\n");
+        return;
+    }
+
+    if(strcmp(heroes[posicion].estado, "SI") == 0) { // Verifica el estado actual y lo cambia automáticamente
+        strcpy(heroes[posicion].estado, "NO"); // Cambia el estado de SI a NO
+        printf("El superheroe ahora ya no esta vigente.\n");
+    } else {
+        strcpy(heroes[posicion].estado, "SI"); // Cambia el estado de NO a SI
+        printf("El superheroe ahora esta vigente.\n");
+    }
+
+    // Muestra el nuevo estado actualizado
+    printf("Nuevo estado: %s\n", heroes[posicion].estado);
+}

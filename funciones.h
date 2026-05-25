@@ -28,6 +28,8 @@ void ValidarTexto(char texto[], int tamaño); // Función para validar texto (no
 int TextoValido(char texto[]); // Función para verificar que el texto solo contenga letras y espacios
 void ValidarEntero(int *numero); // Función para validar números enteros
 void ValidarFloat(float *numero); // Función para validar números decimales
+void ValidarSaga(char saga[]); // Función para validar la saga (Marvel, DC Comic u Otro)
+void ValidarEstado(char estado[]); // Función para validar el estado (SI o NO)
 
 // Funciones principales
 void RegistrarSuperheroe(Superheroe heroes[], int *total); // Función para registrar un nuevo superhéroe

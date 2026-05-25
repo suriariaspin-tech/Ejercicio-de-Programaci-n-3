@@ -179,3 +179,50 @@ void MostrarSuperheroes(Superheroe heroes[], int total) {
         printf("--------------------------------------------------\n");
     }
 }
+
+// Función para buscar un superhéroe por ID o nombre
+void BuscarSuperheroe(Superheroe heroes[], int total) {
+    int opcionBusqueda; // Variable para almacenar la opción de búsqueda
+    int posicion; // Variable para almacenar la posición del superhéroe encontrado
+    // Verifica si existen superhéroes registrados
+    if(total == 0) {
+        printf("No existen superheroes registrados.\n");
+        return;
+    }
+
+    printf("\nBUSCAR SUPERHEROE: \n 1. Buscar por ID\n 2. Buscar por nombre\n Seleccione una opcion: "); // Menú para seleccionar el tipo de búsqueda
+    ValidarEntero(&opcionBusqueda); // Llamada a la función para validar que la opción ingresada sea un entero válido
+
+    while(opcionBusqueda < 1 || opcionBusqueda > 2) { // BUCLE para validar que la opción esté dentro del rango permitido
+        printf("Opcion invalida. Ingrese nuevamente: ");
+        ValidarEntero(&opcionBusqueda);
+    }
+
+    if(opcionBusqueda == 1) { // Búsqueda por ID
+        int idBuscado; // Variable para almacenar el ID a buscar
+        printf("Ingrese el ID del superheroe: ");
+        ValidarEntero(&idBuscado);
+        posicion = BuscarPorID(heroes, total, idBuscado); // Llamada a la función para buscar por ID
+    } else { // Búsqueda por nombre
+        char nombreBuscado[80]; // Variable para almacenar el nombre a buscar
+        printf("Ingrese el nombre del superheroe: ");
+        ValidarTexto(nombreBuscado, 80);
+        posicion = BuscarPorNombre(heroes, total, nombreBuscado); // Llamada a la función para buscar por nombre
+    }
+
+    if(posicion == -1) { // Verifica si el superhéroe fue encontrado
+        printf("Superheroe no encontrado.\n");
+    } else {
+        printf("\nSUPERHEROE ENCONTRADO: \n");
+        printf("ID: %d\n", heroes[posicion].id);
+        printf("Nombre: %s\n", heroes[posicion].nombre);
+        printf("Peso: %.2f kg\n", heroes[posicion].peso);
+        printf("Altura: %.2f m\n", heroes[posicion].altura);
+        printf("Ciudad de origen: %s\n", heroes[posicion].ficha.ciudadOrigen);
+        printf("Poderes: %s\n", heroes[posicion].ficha.poderes);
+        printf("Debilidades: %s\n", heroes[posicion].ficha.debilidades);
+        printf("Archienemigo: %s\n", heroes[posicion].ficha.archienemigo);
+        printf("Saga: %s\n", heroes[posicion].saga);
+        printf("Estado vigente: %s\n", heroes[posicion].estado);
+    }
+}

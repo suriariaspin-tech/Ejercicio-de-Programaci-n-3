@@ -262,3 +262,37 @@ void ActualizarEstado(Superheroe heroes[], int total) {
     // Muestra el nuevo estado actualizado
     printf("Nuevo estado: %s\n", heroes[posicion].estado);
 }
+
+// Función para eliminar un superhéroe
+void EliminarSuperheroe(Superheroe heroes[], int *total) {
+    int idBuscado;  // ID del superhéroe a eliminar
+    int posicion;   // Posición del superhéroe encontrado
+
+    if(*total == 0) { // Verifica si existen superhéroes registrados
+        printf("No existen superheroes registrados.\n");
+        return;
+    }
+
+    printf("\nELIMINAR SUPERHEROE: \n");
+
+    // Solicita el ID del superhéroe
+    printf("Ingrese el ID del superheroe a eliminar: ");
+    ValidarEntero(&idBuscado);
+
+    // Busca la posición del superhéroe
+    posicion = BuscarPorID(heroes, *total, idBuscado);
+
+    if(posicion == -1) {
+        printf("Superheroe no encontrado.\n");
+        return;
+    }
+
+    // Reorganiza el arreglo moviendo elementos posteriores hacia atrás
+    for(int i = posicion; i < *total - 1; i++) {
+        heroes[i] = heroes[i + 1]; // Copia toda la estructura
+    }
+
+    (*total)--; // Reduce el contador de superhéroes
+
+    printf("Superheroe eliminado correctamente.\n");
+}

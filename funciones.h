@@ -1,0 +1,41 @@
+#ifndef FUNCIONES_H
+#define FUNCIONES_H
+
+#define MAX_HEROES 10
+
+// Estructura para la ficha técnica
+typedef struct {
+    char ciudadOrigen[50];
+    char poderes[100];
+    char debilidades[100];
+    char archienemigo[80];
+} FichaTecnica;
+
+// Estructura principal del superhéroe
+typedef struct {
+    int id;
+    char nombre[80];
+    float peso;
+    float altura;
+    FichaTecnica ficha;
+    char saga[20];
+    char estado[5];
+} Superheroe;
+
+// Funciones de validación
+void LimpiarBuffer(); // Función para limpiar el buffer de entrada
+void ValidarTexto(char texto[], int tamaño); // Función para validar texto (nombres, ciudad, poderes, etc.)
+void ValidarEntero(int *numero); // Función para validar números enteros
+void ValidarFloat(float *numero); // Función para validar números decimales
+
+// Funciones principales
+void RegistrarSuperheroe(Superheroe heroes[], int *total); // Función para registrar un nuevo superhéroe
+void MostrarSuperheroes(Superheroe heroes[], int total); // Función para mostrar la lista de superhéroes
+int BuscarPorID(Superheroe heroes[], int total, int id); // Función para buscar un superhéroe por ID
+int BuscarPorNombre(Superheroe heroes[], int total, char nombre[]); // Función para buscar un superhéroe por nombre
+void BuscarSuperheroe(Superheroe heroes[], int total); // Función para buscar un superhéroe
+void ActualizarEstado(Superheroe heroes[], int total); // Función para actualizar el estado de un superhéroe
+void EliminarSuperheroe(Superheroe heroes[], int *total); // Función para eliminar un superhéroe
+int IDExiste(Superheroe heroes[], int total, int id); // Función para verificar si un ID ya existe
+
+#endif

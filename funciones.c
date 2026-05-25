@@ -52,6 +52,19 @@ void ValidarFloat(float *numero) {
     LimpiarBuffer(); // Limpia el buffer después de una entrada válida
 }
 
+// Función para validar la saga del superhéroe
+void ValidarSaga(char saga[]) {
+    do {
+        fgets(saga, 30, stdin);
+        saga[strcspn(saga, "\n")] = 0; // Elimina salto de línea
+
+        if(strcmp(saga, "Marvel") != 0 && strcmp(saga, "DC Comic") != 0 && strcmp(saga, "Otro") != 0) { // BUCLE para validar que la saga sea una de las opciones permitidas
+            printf("Saga invalida. Ingrese Marvel, DC Comic u Otro: ");
+        }
+
+    } while(strcmp(saga, "Marvel") != 0 && strcmp(saga, "DC Comic") != 0 && strcmp(saga, "Otro") != 0);
+}
+
 // Función para buscar un superhéroe por ID
 int BuscarPorID(Superheroe heroes[], int total, int id) {
     for(int i = 0; i < total; i++) { // BUCLE para recorrer todos los superhéroes registrados

@@ -17,14 +17,7 @@ int main() {
 
     do {
 
-        printf("\n===== MENU PRINCIPAL =====\n");
-        printf("1. Registrar superheroe\n");
-        printf("2. Mostrar superheroes\n");
-        printf("3. Buscar superheroe\n");
-        printf("4. Actualizar estado\n");
-        printf("5. Eliminar superheroe\n");
-        printf("6. Salir\n");
-        printf("Seleccione una opcion: ");
+        printf("\nMENU PRINCIPAL: \n 1. Registrar superheroe\n 2. Mostrar superheroes\n3. Buscar superheroe\n 4. Actualizar estado\n 5. Eliminar superheroe\n 6. Salir\n Seleccione una opcion: ");
 
         ValidarEntero(&opcion); // Llamada a la función para validar que la opción ingresada sea un número entero válido
 

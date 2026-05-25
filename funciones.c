@@ -151,3 +151,31 @@ void RegistrarSuperheroe(Superheroe heroes[], int *total) {
 
     printf("Superheroe registrado correctamente.\n");
 }
+
+// Función para mostrar todos los superhéroes registrados
+void MostrarSuperheroes(Superheroe heroes[], int total) {
+    // Verifica si existen superhéroes registrados antes de mostrar información
+    if(total == 0) {
+        printf("No existen superheroes registrados.\n");
+        return;
+    }
+
+    printf("\nLISTA DE SUPERHEROES:\n");
+
+    // BUCLE para recorrer todos los superhéroes registrados y mostrar su información
+    for(int i = 0; i < total; i++) {
+        printf("\nSUPERHEROE %d\n", i + 1);
+        printf("--------------------------------------------------\n");
+        printf("ID: %d\n", heroes[i].id);
+        printf("Nombre: %s\n", heroes[i].nombre);
+        printf("Peso: %.2f kg\n", heroes[i].peso);
+        printf("Altura: %.2f m\n", heroes[i].altura);
+        printf("Ciudad de origen: %s\n", heroes[i].ficha.ciudadOrigen);
+        printf("Poderes: %s\n", heroes[i].ficha.poderes);
+        printf("Debilidades: %s\n", heroes[i].ficha.debilidades);
+        printf("Archienemigo: %s\n", heroes[i].ficha.archienemigo);
+        printf("Saga: %s\n", heroes[i].saga);
+        printf("Estado vigente: %s\n", heroes[i].estado);
+        printf("--------------------------------------------------\n");
+    }
+}

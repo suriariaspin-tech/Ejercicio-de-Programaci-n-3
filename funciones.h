@@ -25,6 +25,7 @@ typedef struct {
 // Funciones de validación
 void LimpiarBuffer(); // Función para limpiar el buffer de entrada
 void ValidarTexto(char texto[], int tamaño); // Función para validar texto (nombres, ciudad, poderes, etc.)
+int TextoValido(char texto[]); // Función para verificar que el texto solo contenga letras y espacios
 void ValidarEntero(int *numero); // Función para validar números enteros
 void ValidarFloat(float *numero); // Función para validar números decimales
 

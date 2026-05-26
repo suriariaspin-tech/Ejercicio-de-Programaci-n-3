@@ -70,6 +70,7 @@ void ValidarEstado(char estado[]) {
     do {
         fgets(estado, 5, stdin);
         estado[strcspn(estado, "\n")] = 0; // Elimina salto de línea
+
         if(strcmp(estado, "SI") != 0 && strcmp(estado, "NO") != 0) { // BUCLE para validar que el estado sea SI o NO
             printf("Estado invalido. Ingrese SI o NO: ");
         }
@@ -169,30 +170,25 @@ void RegistrarSuperheroe(Superheroe heroes[], int *total) {
 
 // Función para mostrar todos los superhéroes registrados
 void MostrarSuperheroes(Superheroe heroes[], int total) {
-    // Verifica si existen superhéroes registrados antes de mostrar información
+    // Verifica si existen superhéroes registrados
     if(total == 0) {
         printf("No existen superheroes registrados.\n");
         return;
     }
 
-    printf("\nLISTA DE SUPERHEROES:\n");
+    printf("\nLISTA DE SUPERHEROES REGISTRADOS:\n");
 
-    // BUCLE para recorrer todos los superhéroes registrados y mostrar su información
+    printf("\n===============================================================================================================\n");
+    printf("%-5s %-20s %-10s %-10s %-15s %-10s %-10s\n",
+           "ID", "NOMBRE", "PESO", "ALTURA", "CIUDAD", "SAGA", "ESTADO");
+    printf("===============================================================================================================\n");
+
+    // BUCLE para mostrar todos los superhéroes registrados
     for(int i = 0; i < total; i++) {
-        printf("\nSUPERHEROE %d\n", i + 1);
-        printf("--------------------------------------------------\n");
-        printf("ID: %d\n", heroes[i].id);
-        printf("Nombre: %s\n", heroes[i].nombre);
-        printf("Peso: %.2f kg\n", heroes[i].peso);
-        printf("Altura: %.2f m\n", heroes[i].altura);
-        printf("Ciudad de origen: %s\n", heroes[i].ficha.ciudadOrigen);
-        printf("Poderes: %s\n", heroes[i].ficha.poderes);
-        printf("Debilidades: %s\n", heroes[i].ficha.debilidades);
-        printf("Archienemigo: %s\n", heroes[i].ficha.archienemigo);
-        printf("Saga: %s\n", heroes[i].saga);
-        printf("Estado vigente: %s\n", heroes[i].estado);
-        printf("--------------------------------------------------\n");
+        printf("%-5d %-20s %-10.2f %-10.2f %-15s %-10s %-10s\n", heroes[i].id, heroes[i].nombre, heroes[i].peso, heroes[i].altura, heroes[i].ficha.ciudadOrigen, heroes[i].saga, heroes[i].estado);
     }
+
+    printf("===============================================================================================================\n");
 }
 
 // Función para buscar un superhéroe por ID o nombre

@@ -15,7 +15,7 @@ int main() {
     int opcion; // Variable para almacenar la opción seleccionada en el menú
 
     do {
-        printf("\nMENU PRINCIPAL: \n 1. Registrar superheroe\n 2. Mostrar superheroes\n3. Buscar superheroe\n 4. Actualizar estado\n 5. Eliminar superheroe\n 6. Salir\n Seleccione una opcion: "); // Menú principal del programa
+        printf("\nMENU PRINCIPAL: \n 1. Registrar superheroe\n 2. Mostrar superheroes\n 3. Buscar superheroe\n 4. Actualizar estado\n 5. Eliminar superheroe\n 6. Salir\n Seleccione una opcion: "); // Menú principal del programa
         ValidarEntero(&opcion); // Llamada a la función para validar que la opción ingresada sea un número entero válido
 
         while(opcion < 1 || opcion > 6) { // BUCLE para validar que la opción esté dentro del rango permitido del menú

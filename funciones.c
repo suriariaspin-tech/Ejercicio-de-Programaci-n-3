@@ -129,7 +129,6 @@ void RegistrarSuperheroe(Superheroe heroes[], int *total) {
 
     // Solicita el nombre del superhéroe
     printf("Ingrese el nombre del superheroe: ");
-    LimpiarBuffer(); // Limpia el buffer antes de usar fgets para el nombre
     ValidarTexto(heroes[*total].nombre, 80); // Llamada a la función para validar texto
 
     // Solicita el peso

@@ -179,8 +179,7 @@ void MostrarSuperheroes(Superheroe heroes[], int total) {
     printf("\nLISTA DE SUPERHEROES REGISTRADOS:\n");
 
     printf("\n===============================================================================================================\n");
-    printf("%-15s %-25s %-12s %-12s %-20s %-15s %-10s\n",
-           "ID", "NOMBRE", "PESO", "ALTURA", "CIUDAD", "SAGA", "ESTADO");
+    printf("%-15s %-25s %-12s %-12s %-20s %-15s %-10s\n", "ID", "NOMBRE", "PESO", "ALTURA", "CIUDAD", "SAGA", "ESTADO");
     printf("===============================================================================================================\n");
 
     // BUCLE para mostrar todos los superhéroes registrados

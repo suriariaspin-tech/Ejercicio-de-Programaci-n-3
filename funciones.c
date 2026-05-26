@@ -11,7 +11,7 @@ void LimpiarBuffer() {
     }
 }
 
-// Función para validar que el texto ingresado solo contenga letras y espacios
+// Función para validar que el texto ingresado solo contenga letras, espacios, guiones y comas
 int TextoValido(char texto[]) {
     for(int i = 0; texto[i] != '\0'; i++) { // BUCLE para recorrer cada caracter del texto ingresado
         if(!isalpha(texto[i]) && !isspace(texto[i]) && texto[i] != '-' && texto[i] != ',') { // Si el caracter no es letra ni espacio ni guion ni coma, el texto es inválido

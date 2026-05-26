@@ -144,7 +144,7 @@ void RegistrarSuperheroe(Superheroe heroes[], int *total) {
 
     // Solicita la saga
     printf("Ingrese la saga (Marvel / DC Comic / Otro): ");
-    ValidarTexto(heroes[*total].saga, 20); // Llamada a la función para validar texto
+    ValidarSaga(heroes[*total].saga); // Llamada a la función para validar que la saga sea una de las opciones permitidas
 
     while(strcmp(heroes[*total].saga, "Marvel") != 0 && strcmp(heroes[*total].saga, "DC Comic") != 0 && strcmp(heroes[*total].saga, "Otro") != 0) { // BUCLE para validar que la saga sea una de las opciones permitidas
         printf("Saga invalida. Ingrese Marvel, DC Comic u Otro: ");

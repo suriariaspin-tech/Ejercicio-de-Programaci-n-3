@@ -81,7 +81,7 @@ void ValidarEstado(char estado[]) {
 // Función para buscar un superhéroe por ID
 int BuscarPorID(Superheroe heroes[], int total, int id) {
     for(int i = 0; i < total; i++) { // BUCLE para recorrer todos los superhéroes registrados
-        if(heroes[i].id == id) { // Verifica si el ID ingresado coincide con algún ID registrado
+        if(heroes[i].id[0] == id) { // Verifica si el ID ingresado coincide con algún ID registrado
             return i; // Retorna la posición donde se encontró el superhéroe
         }
     }
@@ -101,7 +101,7 @@ int BuscarPorNombre(Superheroe heroes[], int total, char nombre[]) {
 // Función para verificar si un ID ya existe
 int IDExiste(Superheroe heroes[], int total, int id) {
     for(int i = 0; i < total; i++) { // BUCLE para recorrer todos los IDs registrados
-        if(heroes[i].id == id) { // Verifica si el ID ya existe
+        if(heroes[i].id[0] == id) { // Verifica si el ID ya existe
             return 1; // Retorna 1 si el ID ya está registrado
         }
     }
@@ -120,11 +120,11 @@ void RegistrarSuperheroe(Superheroe heroes[], int *total) {
 
     // Solicita el ID del superhéroe
     printf("Ingrese el ID del superheroe: ");
-    ValidarEntero(&heroes[*total].id); // Llamada a la función para validar que el ID sea un número entero positivo
+    ValidarEntero(&heroes[*total].id[0]); // Llamada a la función para validar que el ID sea un número entero positivo
 
-    while(IDExiste(heroes, *total, heroes[*total].id)) { // BUCLE para validar que el ID no exista previamente
+    while(IDExiste(heroes, *total, heroes[*total].id[0])) { // BUCLE para validar que el ID no exista previamente
         printf("El ID ya existe. Ingrese otro ID: ");
-        ValidarEntero(&heroes[*total].id);
+        ValidarEntero(&heroes[*total].id[0]);
     }
 
     // Solicita el nombre del superhéroe
@@ -184,7 +184,7 @@ void MostrarSuperheroes(Superheroe heroes[], int total) {
 
     // BUCLE para mostrar todos los superhéroes registrados
     for(int i = 0; i < total; i++) {
-        printf("%-15d %-25s %-12.2f %-12.2f %-20s %-15s %-10s\n", heroes[i].id, heroes[i].nombre, heroes[i].peso, heroes[i].altura, heroes[i].ficha.ciudadOrigen, heroes[i].saga, heroes[i].estado);
+        printf("%-15d %-25s %-12.2f %-12.2f %-20s %-15s %-10s\n", heroes[i].id[0], heroes[i].nombre, heroes[i].peso, heroes[i].altura, heroes[i].ficha.ciudadOrigen, heroes[i].saga, heroes[i].estado);
     }
 
     printf("===============================================================================================================\n");
@@ -224,7 +224,7 @@ void BuscarSuperheroe(Superheroe heroes[], int total) {
         printf("Superheroe no encontrado.\n");
     } else {
         printf("\nSUPERHEROE ENCONTRADO: \n");
-        printf("ID: %d\n", heroes[posicion].id);
+        printf("ID: %d\n", heroes[posicion].id[0]);
         printf("Nombre: %s\n", heroes[posicion].nombre);
         printf("Peso: %.2f kg\n", heroes[posicion].peso);
         printf("Altura: %.2f m\n", heroes[posicion].altura);

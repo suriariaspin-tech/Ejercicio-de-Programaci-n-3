@@ -13,7 +13,7 @@ typedef struct {
 
 // Estructura principal del superhéroe
 typedef struct {
-    int id; // Identificador único del superhéroe
+    int id [10]; // Identificador único del superhéroe
     char nombre[80]; // Nombre del superhéroe
     float peso; // Peso del superhéroe en kilogramos
     float altura; // Altura del superhéroe en metros
@@ -25,7 +25,7 @@ typedef struct {
 // Funciones de validación
 void LimpiarBuffer(); // Función para limpiar el buffer de entrada
 void ValidarTexto(char texto[], int tamaño); // Función para validar texto (nombres, ciudad, poderes, etc.)
-int TextoValido(char texto[]); // Función para verificar que el texto solo contenga letras y espacios
+int TextoValido(char texto[]); // Función para verificar que el texto solo contenga letras, espacios, guiones y comas
 void ValidarEntero(int *numero); // Función para validar números enteros
 void ValidarFloat(float *numero); // Función para validar números decimales
 void ValidarSaga(char saga[]); // Función para validar la saga (Marvel, DC Comic u Otro)

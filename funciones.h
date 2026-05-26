@@ -5,21 +5,21 @@
 
 // Estructura para la ficha técnica
 typedef struct {
-    char ciudadOrigen[50];
-    char poderes[100];
-    char debilidades[100];
-    char archienemigo[80];
+    char ciudadOrigen[50]; // Ciudad de origen del superhéroe
+    char poderes[100]; // Descripción de los poderes del superhéroe
+    char debilidades[100]; // Descripción de las debilidades del superhéroe
+    char archienemigo[80]; // Nombre del archienemigo del superhéroe
 } FichaTecnica;
 
 // Estructura principal del superhéroe
 typedef struct {
-    int id;
-    char nombre[80];
-    float peso;
-    float altura;
-    FichaTecnica ficha;
-    char saga[20];
-    char estado[5];
+    int id; // Identificador único del superhéroe
+    char nombre[80]; // Nombre del superhéroe
+    float peso; // Peso del superhéroe en kilogramos
+    float altura; // Altura del superhéroe en metros
+    FichaTecnica ficha; // Información adicional del superhéroe
+    char saga[20]; // Saga a la que pertenece el superhéroe (Marvel, DC Comic u Otro)
+    char estado[5]; // Estado vigente del superhéroe (SI o NO)
 } Superheroe;
 
 // Funciones de validación

@@ -14,7 +14,7 @@ void LimpiarBuffer() {
 // Función para validar que el texto ingresado solo contenga letras y espacios
 int TextoValido(char texto[]) {
     for(int i = 0; texto[i] != '\0'; i++) { // BUCLE para recorrer cada caracter del texto ingresado
-        if(!isalpha(texto[i]) && !isspace(texto[i]) && texto[i] != '-') { // Si el caracter no es letra ni espacio, el texto es inválido
+        if(!isalpha(texto[i]) && !isspace(texto[i]) && texto[i] != '-' && texto[i] != ',') { // Si el caracter no es letra ni espacio ni guion ni coma, el texto es inválido
             return 0;
         }
     }
@@ -29,7 +29,7 @@ void ValidarTexto(char texto[], int tamaño) {
         if(strlen(texto) == 0) { // Verifica que el texto no esté vacío
             printf("La entrada no puede estar vacia. Ingrese nuevamente: ");
         } else if(!TextoValido(texto)) { // Verifica que el texto no tenga caracteres inválidos
-            printf("Solo se permiten letras y espacios. Ingrese nuevamente: ");
+            printf("Solo se permiten letras, espacios, guiones y comas. Ingrese nuevamente: ");
         }
     } while(strlen(texto) == 0 || !TextoValido(texto)); // BUCLE para repetir hasta ingresar texto válido
 }
@@ -71,11 +71,11 @@ void ValidarEstado(char estado[]) {
         fgets(estado, 5, stdin);
         estado[strcspn(estado, "\n")] = 0; // Elimina salto de línea
 
-        if(strcmp(estado, "SI") != 0 && strcmp(estado, "NO") != 0) { // BUCLE para validar que el estado sea SI o NO
+        if(strcmp(estado, "SI") != 0 && strcmp(estado, "NO") != 0 && strcmp(estado, "si") != 0 && strcmp(estado, "no") != 0 && strcmp(estado, "Si") != 0 && strcmp(estado, "No") != 0) { // BUCLE para validar que el estado sea SI o NO
             printf("Estado invalido. Ingrese SI o NO: ");
         }
 
-    } while(strcmp(estado, "SI") != 0 && strcmp(estado, "NO") != 0);
+    } while(strcmp(estado, "SI") != 0 && strcmp(estado, "NO") != 0 && strcmp(estado, "si") != 0 && strcmp(estado, "no") != 0 && strcmp(estado, "Si") != 0 && strcmp(estado, "No") != 0);
 }
 
 // Función para buscar un superhéroe por ID
@@ -160,7 +160,7 @@ void RegistrarSuperheroe(Superheroe heroes[], int *total) {
     ValidarSaga(heroes[*total].saga); // Llamada a la función para validar que la saga sea una de las opciones permitidas
 
     // Solicita el estado del superhéroe
-    printf("Ingrese el estado del superheroe (SI / NO): ");
+    printf("Ingrese el estado del superheroe (Vigente: SI / NO): ");
     ValidarEstado(heroes[*total].estado); // Llamada a la función para validar que el estado sea SI o NO
 
     (*total)++; // Incrementa el contador de superhéroes registrados

@@ -65,6 +65,18 @@ void ValidarSaga(char saga[]) {
     } while(strcmp(saga, "Marvel") != 0 && strcmp(saga, "DC Comic") != 0 && strcmp(saga, "Otro") != 0);
 }
 
+// Función para validar el estado del superhéroe
+void ValidarEstado(char estado[]) {
+    do {
+        fgets(estado, 5, stdin);
+        estado[strcspn(estado, "\n")] = 0; // Elimina salto de línea
+        if(strcmp(estado, "SI") != 0 && strcmp(estado, "NO") != 0) { // BUCLE para validar que el estado sea SI o NO
+            printf("Estado invalido. Ingrese SI o NO: ");
+        }
+
+    } while(strcmp(estado, "SI") != 0 && strcmp(estado, "NO") != 0);
+}
+
 // Función para buscar un superhéroe por ID
 int BuscarPorID(Superheroe heroes[], int total, int id) {
     for(int i = 0; i < total; i++) { // BUCLE para recorrer todos los superhéroes registrados
@@ -146,19 +158,9 @@ void RegistrarSuperheroe(Superheroe heroes[], int *total) {
     printf("Ingrese la saga (Marvel / DC Comic / Otro): ");
     ValidarSaga(heroes[*total].saga); // Llamada a la función para validar que la saga sea una de las opciones permitidas
 
-    while(strcmp(heroes[*total].saga, "Marvel") != 0 && strcmp(heroes[*total].saga, "DC Comic") != 0 && strcmp(heroes[*total].saga, "Otro") != 0) { // BUCLE para validar que la saga sea una de las opciones permitidas
-        printf("Saga invalida. Ingrese Marvel, DC Comic u Otro: ");
-        ValidarTexto(heroes[*total].saga, 20); // Llamada a la función para validar texto
-    }
-
     // Solicita el estado del superhéroe
     printf("Ingrese el estado del superheroe (SI / NO): ");
-    ValidarTexto(heroes[*total].estado, 5); // Llamada a la función para validar texto
-
-    while(strcmp(heroes[*total].estado, "SI") != 0 && strcmp(heroes[*total].estado, "NO") != 0) { // BUCLE para validar que el estado sea SI o NO
-        printf("Estado invalido. Ingrese SI o NO: ");
-        ValidarTexto(heroes[*total].estado, 5); // Llamada a la función para validar texto
-    }
+    ValidarEstado(heroes[*total].estado); // Llamada a la función para validar que el estado sea SI o NO
 
     (*total)++; // Incrementa el contador de superhéroes registrados
 
